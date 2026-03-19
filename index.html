@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Eid Mubarak - Special Greeting</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            /* Dark festive background */
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            /* Padding bottom 70px diya hai taki page ka koi content Ad ke piche na chupe */
+            padding: 20px 15px 70px 15px;
+            overflow-x: hidden;
+        }
+
+        /* Background Music Control */
+        .audio-controls {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 100;
+        }
+        
+        .audio-btn {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        /* Glassmorphism Container */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 30px 20px;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 1s ease-in-out;
+            margin-top: 40px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .eid-img {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(255, 223, 0, 0.2);
+        }
+
+        .greeting-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            /* Gradient Text */
+            background: linear-gradient(45deg, #ffdf00, #d4af37, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(255, 223, 0, 0.4);
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(255,223,0,0.3); }
+            to { text-shadow: 0 0 20px rgba(255,223,0,0.8); }
+        }
+
+        .input-box {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 30px;
+            border: 2px solid rgba(255, 223, 0, 0.4);
+            background: rgba(0, 0, 0, 0.2);
+            color: #fff;
+            font-size: 1rem;
+            text-align: center;
+            outline: none;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .input-box:focus {
+            border-color: #ffdf00;
+            box-shadow: 0 0 10px rgba(255, 223, 0, 0.5);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-generate {
+            background: transparent;
+            color: #ffdf00;
+            border: 2px solid #ffdf00;
+            box-shadow: 0 0 10px rgba(255, 223, 0, 0.2);
+        }
+
+        .btn-generate:hover, .btn-generate:active {
+            background: #ffdf00;
+            color: #000;
+            box-shadow: 0 0 20px rgba(255, 223, 0, 0.6);
+            transform: scale(1.05);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: #fff;
+            margin-top: 15px;
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.5);
+        }
+
+        .btn-whatsapp:hover, .btn-whatsapp:active {
+            box-shadow: 0 0 25px rgba(37, 211, 102, 0.8);
+            transform: scale(1.05);
+        }
+
+        .custom-message {
+            margin-top: 25px;
+            font-size: 1.2rem;
+            line-height: 1.5;
+            color: #e0f7fa;
+            display: none;
+            animation: fadeIn 0.8s ease-in-out;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            border: 1px dashed rgba(255,255,255,0.3);
+        }
+
+        /* ---------------------------------------------------
+           ADSTERRA ADVERTISEMENT CONTAINER (BOTTOM FIXED)
+           --------------------------------------------------- */
+        .adsterra-ad-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50px; /* Ad height */
+            background: #fff; /* White background for ad visibility */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2147483647; /* Highest possible upper layer */
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Audio -->
+    <audio id="bg-music" src="song.mp3" loop autoplay></audio>
+    
+    <!-- Audio Controls -->
+    <div class="audio-controls">
+        <button class="audio-btn" id="mute-btn" onclick="toggleAudio()">
+            <i class="fas fa-volume-up" id="audio-icon"></i>
+        </button>
+    </div>
+
+    <!-- Main Content Container -->
+    <div class="glass-card">
+        <!-- Eid GIF -->
+        <img src="eid.gif" alt="Eid Mubarak" class="eid-img" onerror="this.style.display='none';">
+
+        <!-- Greeting Text -->
+        <p class="greeting-text">
+            ✨ Eid Mubarak! May this Eid bring joy, peace, and prosperity to all! ✨
+        </p>
+
+        <!-- Name Input -->
+        <input type="text" id="userName" class="input-box" placeholder="Enter Your Name..." autocomplete="off">
+
+        <!-- Generate Button -->
+        <button class="btn btn-generate" onclick="generateWish()">
+            <i class="fas fa-magic"></i> Generate Eid Wish
+        </button>
+
+        <!-- Output Custom Message -->
+        <div id="outputMessage" class="custom-message"></div>
+
+        <!-- WhatsApp Share Button -->
+        <button id="whatsappBtn" class="btn btn-whatsapp" style="display: none;" onclick="shareOnWhatsApp()">
+            <i class="fab fa-whatsapp" style="font-size: 1.4rem;"></i> Share on WhatsApp
+        </button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- ADSTERRA ADVERTISEMENT SCRIPT STARTS HERE  -->
+    <!-- ========================================== -->
+    <div class="adsterra-ad-container">
+        <script>
+          atOptions = {
+            'key' : '7874855fe501393ce8e45905d9889306',
+            'format' : 'iframe',
+            'height' : 50,
+            'width' : 320,
+            'params' : {}
+          };
+        </script>
+        <script src="https://www.highperformanceformat.com/7874855fe501393ce8e45905d9889306/invoke.js"></script>
+    </div>
+    <!-- ========================================== -->
+
+    <!-- JavaScript Features -->
+    <script>
+        let userNameInput = document.getElementById("userName");
+        let outputMessage = document.getElementById("outputMessage");
+        let whatsappBtn = document.getElementById("whatsappBtn");
+        let bgMusic = document.getElementById("bg-music");
+        let audioIcon = document.getElementById("audio-icon");
+        let isMusicPlaying = false;
+
+        // Auto-play music workaround for mobile browsers
+        document.body.addEventListener('click', function() {
+            if (!isMusicPlaying) {
+                bgMusic.play().then(() => {
+                    isMusicPlaying = true;
+                    audioIcon.className = "fas fa-volume-up";
+                }).catch(err => console.log("Autoplay blocked."));
+            }
+        }, { once: true });
+
+        // Toggle Volume
+        function toggleAudio() {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                audioIcon.className = "fas fa-volume-up";
+                isMusicPlaying = true;
+            } else {
+                bgMusic.pause();
+                audioIcon.className = "fas fa-volume-mute";
+                isMusicPlaying = false;
+            }
+        }
+
+        // Generate Custom Wish
+        function generateWish() {
+            let name = userNameInput.value.trim();
+            if (name === "") {
+                alert("Please enter your name first!");
+                userNameInput.focus();
+                return;
+            }
+
+            outputMessage.innerHTML = `Eid Mubarak from <strong>${name}</strong>! 🎉<br>Wishing you happiness and blessings!`;
+            outputMessage.style.display = "block";
+            whatsappBtn.style.display = "flex";
+        }
+
+        // WhatsApp Sharing Logic
+        function shareOnWhatsApp() {
+            let name = userNameInput.value.trim() || 'Someone';
+            let websiteLink = window.location.href;
+            
+            let whatsappMessage = `*Eid Mubarak from ${name}!* 🎉\nWishing you happiness and blessings!\n\n✨ Open this magical wish:\n${websiteLink}`;
+            let whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(whatsappMessage)}`;
+            
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
